@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="North Star Bakery - handmade breads, pastries, and cakes baked fresh every morning for our neighborhood. Pre-orders welcome.">
+  <title>Home | North Star Bakery</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Site header: same on every page -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <img src="media/bakery-logo_c.png" alt="North Star Bakery home" width="1667" height="1423">
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Welcome message -->
+    <section class="two-col">
+      <div>
+        <h1>Welcome to North Star Bakery</h1>
+        <p class="intro">Your neighborhood bakery, where everything is shaped by hand and baked fresh each morning.</p>
+        <p>Whether you're grabbing a croissant on the way to the train, picking up a loaf for family dinner, or planning a cake for a big celebration, we're glad you're here.</p>
+        <p><a class="button" href="contact.html">Request a Pre-Order</a></p>
+
+        <!-- Audio welcome message with fallback text for browsers without audio support -->
+        <h2>A welcome from our bakers</h2>
+        <audio controls preload="none">
+          <source src="media/bakery-welcome_c.mp3" type="audio/mpeg">
+          <p>Your browser does not support the audio element.
+            <a href="media/bakery-welcome_c.mp3">Download the welcome message (MP3)</a> instead.</p>
+        </audio>
+      </div>
+      <img class="rounded" src="media/bakery-storefront_c.png" width="1200" height="715"
+           alt="The North Star Bakery storefront window, its wooden shelves stacked with fresh loaves, rolls, and pastries.">
+    </section>
+
+    <!-- What we're known for -->
+    <section>
+      <h2>What we're known for</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Slow-fermented breads</h3>
+          <p>Our sourdough rests for up to 36 hours for a crackly crust, an open crumb, and deep flavor.</p>
+        </article>
+        <article class="card">
+          <h3>Morning pastries</h3>
+          <p>Butter croissants, cinnamon rolls, and seasonal danishes, ready when we open for early commuters.</p>
+        </article>
+        <article class="card">
+          <h3>Celebration cakes</h3>
+          <p>Custom cakes for birthdays, showers, and events of every size, made to order with a few days' notice.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured item of the week, using a responsive <picture> element -->
+    <section class="card">
+      <h2>Featured item of the week</h2>
+      <div class="two-col">
+        <picture>
+          <!-- Wide crop for tablets and desktops -->
+          <source media="(min-width: 768px)" srcset="media/bakery-feature-large_c.png" width="1200" height="600">
+          <!-- Square crop for phones (also the fallback for older browsers) -->
+          <img class="rounded" src="media/bakery-feature-small_c.png" width="1200" height="1200"
+               alt="Trays of fresh cookies in the bakery case, including chocolate chunk, iced sugar, and almond cookies.">
+        </picture>
+        <div>
+          <h3>Brown Butter Chocolate Chunk Cookies</h3>
+          <p>Made with nutty brown butter, dark chocolate chunks, and a pinch of flaky sea salt. Crisp at the edges, soft in the middle.</p>
+          <p><span class="price">$3.25 each &middot; $16 for a half dozen</span></p>
+          <p><a href="products.html#pastries">See all pastries and treats</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours and location snippet -->
+    <section class="two-col align-top">
+      <div>
+        <h2>Visit us</h2>
+        <address>
+          North Star Bakery<br>
+          128 Maple Street<br>
+          Northfield, MN 55057
+        </address>
+        <p>Two blocks from the Main Street bus stop.</p>
+        <p><a href="contact.html#location">Directions and full details</a></p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <table class="hours">
+          <caption class="note">Hours of operation</caption>
+          <tbody>
+            <tr><th scope="row">Tuesday - Friday</th><td>6:30 a.m. - 3:00 p.m.</td></tr>
+            <tr><th scope="row">Saturday</th><td>7:00 a.m. - 2:00 p.m.</td></tr>
+            <tr><th scope="row">Sunday</th><td>7:00 a.m. - 12:00 p.m.</td></tr>
+            <tr><th scope="row">Monday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site footer: same on every page -->
+  <footer class="site-footer">
+    <p>North Star Bakery &middot; 128 Maple Street, Northfield, MN 55057</p>
+    <p><a href="tel:+15550142267">(555) 014-2267</a> &middot; <a href="mailto:hello@northstarbakery.example">hello@northstarbakery.example</a></p>
+    <p>&copy; 2026 North Star Bakery. Baked by hand, shared with neighbors.</p>
+  </footer>
+</body>
+</html>
