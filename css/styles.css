@@ -1,0 +1,352 @@
+/* ==========================================================
+   North Star Bakery - shared stylesheet
+   Used by: index.html, products.html, about.html, contact.html
+
+   Written mobile-first: the base styles are for phones, and
+   one media query at the bottom of the layout section adds
+   side-by-side columns on screens 768px and wider.
+
+   Color palette (4 main colors, taken from the bakery logo):
+     #684636  brown       - headings, links, header nav, buttons, footer
+     #3b2a22  dark brown  - body text and hover states
+     #c49f84  wheat tan   - decorative borders and dividers only
+     #fbf6ef  cream       - page background
+   White (#ffffff) is used as a neutral background for cards and the header.
+
+   Fonts (2 families):
+     Trebuchet MS - headings, navigation, buttons
+     Georgia      - body text
+   ========================================================== */
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3b2a22;
+  background-color: #fbf6ef;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #684636;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 36px;
+  margin-top: 0;
+}
+
+/* Images and video shrink to fit their container on small screens */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #684636;
+}
+
+a:hover {
+  color: #3b2a22;
+}
+
+/* Visible outline so keyboard users can see where they are */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #684636;
+  outline-offset: 2px;
+}
+
+/* ---------- Skip link (hidden until focused by keyboard) ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 16px;
+  background-color: #684636;
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  left: 16px;
+  color: #ffffff;
+}
+
+/* ---------- Header and navigation (Flexbox) ---------- */
+.site-header {
+  background-color: #ffffff;
+  border-bottom: 4px solid #c49f84;
+}
+
+/* Logo and menu sit side by side, and wrap onto two lines on narrow phones */
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo img {
+  width: 110px;
+}
+
+/* Menu links in a row that wraps if there isn't enough room */
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.site-nav a {
+  display: block;
+  padding: 8px 14px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.site-nav a:hover {
+  background-color: #fbf6ef;
+}
+
+/* Highlights the page the visitor is currently on */
+.site-nav a[aria-current="page"] {
+  background-color: #684636;
+  color: #ffffff;
+}
+
+/* ---------- Main layout ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+/* Simple white card used for grouped content */
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  border-top: 4px solid #c49f84;
+  padding: 20px 24px;
+}
+
+/* Layout containers (Flexbox).
+   .two-col = two items side by side (e.g. text + image)
+   .grid    = a row of three cards
+   Mobile first: on phones, items stack in a single column. */
+.two-col,
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.intro {
+  font-size: 20px;
+}
+
+.rounded {
+  border-radius: 8px;
+}
+
+/* ---------- Larger screens (tablets and desktops) ---------- */
+@media (min-width: 768px) {
+  /* Switch from stacked to side-by-side */
+  .two-col,
+  .grid {
+    flex-direction: row;
+  }
+
+  .two-col {
+    align-items: center;
+    gap: 32px;
+  }
+
+  /* Contact page and "Visit us": line columns up at the top instead */
+  .two-col.align-top {
+    align-items: flex-start;
+  }
+
+  /* Every column gets an equal share of the width.
+     min-width: 0 stops large images from pushing the columns wider. */
+  .two-col > *,
+  .grid > * {
+    flex: 1;
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+}
+
+/* ---------- Button-style links ---------- */
+.button {
+  display: inline-block;
+  padding: 11px 22px;
+  background-color: #684636;
+  color: #ffffff;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #3b2a22;
+  color: #ffffff;
+}
+
+/* ---------- Figures ---------- */
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ---------- Hours table ---------- */
+.hours {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 380px;
+}
+
+.hours th,
+.hours td {
+  text-align: left;
+  padding: 6px 0;
+  border-bottom: 1px solid #c49f84;
+}
+
+.hours th {
+  font-weight: normal;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- Products page ---------- */
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #c49f84;
+}
+
+.product-list li:last-child {
+  border-bottom: none;
+}
+
+.price {
+  font-weight: bold;
+  color: #684636;
+  white-space: nowrap;
+}
+
+.note {
+  font-size: 15px;
+}
+
+/* ---------- Contact form ---------- */
+/* Space between each label/field pair */
+form div {
+  margin-bottom: 18px;
+}
+
+/* Each fieldset groups related inputs inside a light border */
+fieldset {
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 2px solid #c49f84;
+  border-radius: 8px;
+}
+
+legend {
+  padding: 0 6px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: bold;
+  color: #684636;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* Brown borders keep the input boxes easy to see against white */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  color: #3b2a22;
+  background-color: #ffffff;
+  border: 2px solid #684636;
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.hint {
+  display: block;
+  font-weight: normal;
+  font-size: 15px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background-color: #684636;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.site-footer p {
+  margin: 4px 0;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
