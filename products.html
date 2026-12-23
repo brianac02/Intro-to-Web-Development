@@ -6,6 +6,8 @@
   <meta name="description" content="Breads, pastries, and cakes from North Star Bakery, with price ranges. Order in store or request a pre-order.">
   <title>Products | North Star Bakery</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/bake-box.js" defer></script>
+  <script src="js/products.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -44,19 +46,19 @@
         </figure>
         <div class="card">
           <ul class="product-list">
-            <li>
+            <li data-item="sourdough">
               <h3>Signature Country Sourdough</h3>
               <p>Our best seller. Crackly crust, tangy and chewy crumb. <span class="price">$8 - $11</span></p>
             </li>
-            <li>
+            <li data-item="whole-wheat">
               <h3>Seeded Whole Wheat</h3>
               <p>Hearty whole wheat with flax, sunflower, and pumpkin seeds. <span class="price">$7 - $9</span></p>
             </li>
-            <li>
+            <li data-item="baguette">
               <h3>Classic Baguette</h3>
               <p>Thin, crisp crust and airy middle. Best enjoyed the same day. <span class="price">$4 - $5</span></p>
             </li>
-            <li>
+            <li data-item="sandwich">
               <h3>Sandwich Loaves</h3>
               <p>Soft white, honey oat, or rye, sliced on request. <span class="price">$6 - $8</span></p>
             </li>
@@ -71,19 +73,19 @@
       <div class="two-col">
         <div class="card">
           <ul class="product-list">
-            <li>
+            <li data-item="croissants">
               <h3>Butter Croissants</h3>
               <p>Plain, almond, or chocolate. Laminated by hand over three days. <span class="price">$3.50 - $5</span></p>
             </li>
-            <li>
+            <li data-item="cinnamon-rolls">
               <h3>Cinnamon Rolls</h3>
               <p>Soft and swirled, finished with cream cheese glaze. <span class="price">$4 - $5</span></p>
             </li>
-            <li>
+            <li data-item="danishes">
               <h3>Seasonal Danishes and Scones</h3>
               <p>Fillings change with the local fruit harvest. <span class="price">$3.50 - $4.75</span></p>
             </li>
-            <li>
+            <li data-item="cookies">
               <h3>Cookies</h3>
               <p>Chocolate chunk, iced sugar, oatmeal, and more. Sold individually or by the dozen. <span class="price">$2.50 - $30</span></p>
             </li>
@@ -98,7 +100,7 @@
     <section id="cakes">
       <h2>Cakes</h2>
       <div class="grid">
-        <article class="card">
+        <article class="card" data-item="everyday-cakes">
           <h3>Everyday Cakes</h3>
           <p>Carrot, lemon olive oil, and chocolate cakes, available by the slice or whole. <span class="price">$5 - $38</span></p>
         </article>
@@ -111,9 +113,32 @@
           <p>Sheet cakes, cupcake towers, and pastry platters for larger gatherings. <span class="price">$60 - $250</span></p>
         </article>
       </div>
-      <p class="note">Custom and event orders need at least 3 days' notice. Prices are estimates; we confirm the final price when we reply to your request.</p>
+      <p class="note">Pre-orders need at least 2 days' notice, or 3 days for croissants and for custom and event orders. Prices are estimates; we confirm the final price when we reply to your request.</p>
       <p><a class="button" href="contact.html">Request a Pre-Order</a></p>
     </section>
+
+    <!-- Bake Box: hidden until js/products.js runs, because it needs JavaScript -->
+    <section id="bake-box" class="card" aria-labelledby="bake-box-heading" hidden>
+      <h2 id="bake-box-heading" tabindex="-1">Your Bake Box</h2>
+      <p id="box-empty">Your box is empty. Add breads, pastries, or everyday cakes above, and we'll work out the earliest day everything can be ready together.</p>
+      <div id="box-contents" hidden>
+        <ul id="box-list" class="box-list"></ul>
+        <p>Earliest pickup: <strong id="box-pickup"></strong><br>
+          <span id="box-wait" class="note"></span></p>
+        <p>Estimate: <span id="box-estimate" class="price"></span><br>
+          <span class="note">Sizes and flavors vary, so we confirm the final price when we reply. You pay at pickup.</span></p>
+        <p class="box-actions">
+          <a class="button" href="contact.html">Continue to Pre-Order Form</a>
+          <button type="button" id="empty-box" class="link-button">Empty box</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- Stays at the bottom of the screen while the box has items -->
+    <div id="box-bar" class="box-bar" hidden>
+      <span id="box-bar-text" role="status"></span>
+      <a href="#bake-box">Review box</a>
+    </div>
   </main>
 
   <!-- Site footer: same on every page -->

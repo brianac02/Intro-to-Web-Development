@@ -6,6 +6,8 @@
   <meta name="description" content="Send North Star Bakery a pre-order request or question, and find our location and hours.">
   <title>Contact | North Star Bakery</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/bake-box.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -36,23 +38,25 @@
       <!-- Inquiry and pre-order request form -->
       <section class="card">
         <h2>Send a request</h2>
-        <p class="note">Fields marked "required" must be filled in. Pre-orders need at least 2 days' notice (3 days for custom cakes).</p>
+        <p class="note">Fields marked "required" must be filled in. Pre-orders need at least 2 days' notice (3 days for croissants and custom cakes).</p>
 
         <!-- NOTE: This is a static site, so "action" is a placeholder.
              It must be pointed at the bakery's form-handling service or server before launch. -->
-        <form action="#" method="post">
+        <form id="request-form" action="#" method="post">
           <!-- Group 1: who is sending the request -->
           <fieldset>
             <legend>Your contact information</legend>
 
             <div>
               <label for="name">Name (required)</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
+              <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+              <p class="error" id="name-error"></p>
             </div>
 
             <div>
               <label for="email">Email (required)</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+              <p class="error" id="email-error"></p>
             </div>
           </fieldset>
 
@@ -60,35 +64,48 @@
           <fieldset>
             <legend>Your request</legend>
 
+            <!-- Items saved on the Products page, filled in by js/contact.js -->
+            <div id="box-summary" class="box-summary" hidden>
+              <h3>Your Bake Box</h3>
+              <ul id="box-summary-list"></ul>
+              <p id="box-summary-note" class="note"></p>
+              <p><a href="products.html#bake-box">Change your box</a></p>
+            </div>
+            <input type="hidden" id="bake-box-field" name="bake_box">
+
             <div>
               <label for="request-type">Request type (required)</label>
-              <select id="request-type" name="request_type" required>
+              <select id="request-type" name="request_type" aria-describedby="request-type-error" required>
                 <option value="">Choose one</option>
                 <option value="pre-order">Pre-order</option>
                 <option value="custom-cake">Custom or event cake</option>
                 <option value="general-question">General question</option>
               </select>
+              <p class="error" id="request-type-error"></p>
             </div>
 
             <div>
               <label for="pickup-date">Pickup date
-                <span class="hint">For pre-orders. We're closed Mondays.</span>
+                <span class="hint" id="pickup-hint">For pre-orders. We're closed Mondays.</span>
               </label>
-              <input type="date" id="pickup-date" name="pickup_date">
+              <input type="date" id="pickup-date" name="pickup_date" aria-describedby="pickup-date-error">
+              <p class="error" id="pickup-date-error"></p>
             </div>
 
             <div>
-              <label for="details">Item details or question (required)
+              <label for="details">Item details or question <span id="details-status">(required)</span>
                 <span class="hint">Include items, quantities, flavors, or your question.</span>
               </label>
-              <textarea id="details" name="details" required></textarea>
+              <textarea id="details" name="details" aria-describedby="details-error" required></textarea>
+              <p class="error" id="details-error"></p>
             </div>
 
             <div>
               <label for="allergies">Allergy notes
                 <span class="hint">Optional. Tell us about any allergies or dietary needs.</span>
               </label>
-              <textarea id="allergies" name="allergy_notes"></textarea>
+              <textarea id="allergies" name="allergy_notes" aria-describedby="allergies-error"></textarea>
+              <p class="error" id="allergies-error"></p>
             </div>
           </fieldset>
 
@@ -98,6 +115,13 @@
             <button class="button" type="submit">Send Request</button>
           </div>
         </form>
+
+        <!-- Shown by js/contact.js after a valid request -->
+        <div id="confirmation" class="box-summary" tabindex="-1" role="status" hidden>
+          <h3>Request complete</h3>
+          <p id="confirmation-text"></p>
+          <p class="note">This is a student project, so nothing was actually sent.</p>
+        </div>
       </section>
 
       <div>
@@ -118,7 +142,7 @@
         <section>
           <h2>Hours of operation</h2>
           <table class="hours">
-            <caption class="note">Pre-order pickups are available any time during open hours.</caption>
+            <caption class="note">Pre-order pickups are available any time during open hours. We're also closed Christmas Day and New Year's Day.</caption>
             <tbody>
               <tr><th scope="row">Tuesday - Friday</th><td>6:30 a.m. - 3:00 p.m.</td></tr>
               <tr><th scope="row">Saturday</th><td>7:00 a.m. - 2:00 p.m.</td></tr>
