@@ -15,6 +15,7 @@ const boxBar = document.getElementById("box-bar");
 const boxBarText = document.getElementById("box-bar-text");
 
 let box = loadBox();
+let boxInView = false; // true while the full Bake Box is on screen
 const controls = {}; // item id -> the buttons built for that item
 
 /* ---------- Changing the box ---------- */
@@ -103,11 +104,17 @@ function createBoxRow(line) {
   return row;
 }
 
+// The bar is a shortcut to the full box, so it isn't needed when the box
+// is empty or already on screen
+function renderBar() {
+  boxBar.hidden = countItems(getBoxLines(box)) === 0 || boxInView;
+}
+
 function renderBox(lines) {
   const isEmpty = lines.length === 0;
   boxEmpty.hidden = !isEmpty;
   boxContents.hidden = isEmpty;
-  boxBar.hidden = isEmpty;
+  renderBar();
   boxList.replaceChildren(...lines.map(createBoxRow));
 
   if (isEmpty) {
@@ -144,6 +151,12 @@ document.getElementById("empty-box").addEventListener("click", function () {
   render();
   boxHeading.focus();
 });
+
+// Hide the bar once at least 100px of the full box has scrolled into view
+new IntersectionObserver(function (entries) {
+  boxInView = entries[entries.length - 1].isIntersecting;
+  renderBar();
+}, { rootMargin: "0px 0px -100px 0px" }).observe(boxSection);
 
 // Stay in step with other tabs, and with the browser's Back button
 window.addEventListener("storage", refreshFromStorage);
